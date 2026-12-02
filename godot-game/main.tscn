@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://hrbwkjju5huu"]
+
+[ext_resource type="Script" uid="uid://bwuhu24vyws2y" path="res://main.gd" id="1_0xm2m"]
+[ext_resource type="Script" uid="uid://bvnyr2njcrq36" path="res://player.gd" id="1_ig7tw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wvs3r"]
+size = Vector2(1152, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7u063"]
+size = Vector2(50, 50)
+
+[node name="Main" type="Node2D" unique_id=1268278972]
+script = ExtResource("1_0xm2m")
+
+[node name="Ceiling" type="StaticBody2D" parent="." unique_id=808066233]
+
+[node name="ColorRect" type="ColorRect" parent="Ceiling" unique_id=361844226]
+offset_right = 1152.0
+offset_bottom = 40.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ceiling" unique_id=1101567765]
+position = Vector2(576, 20)
+shape = SubResource("RectangleShape2D_wvs3r")
+
+[node name="Floor" type="StaticBody2D" parent="." unique_id=703277203]
+position = Vector2(0, 608)
+
+[node name="ColorRect" type="ColorRect" parent="Floor" unique_id=1777704324]
+offset_right = 1152.0
+offset_bottom = 40.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor" unique_id=1849898737]
+position = Vector2(576, 20)
+shape = SubResource("RectangleShape2D_wvs3r")
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=471950558]
+position = Vector2(200, 500)
+script = ExtResource("1_ig7tw")
+
+[node name="ColorRect" type="ColorRect" parent="Player" unique_id=1772400417]
+offset_right = 50.0
+offset_bottom = 50.0
+pivot_offset = Vector2(25, 25)
+color = Color(0.3647059, 1, 1, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=156853356]
+position = Vector2(25, 25)
+shape = SubResource("RectangleShape2D_7u063")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="Player" unique_id=2083002214]
+
+[node name="Timer" type="Timer" parent="." unique_id=300816455]
+wait_time = 1.5
+autostart = true
+
+[node name="ScoreLabel" type="Label" parent="." unique_id=852375170]
+offset_left = 30.0
+offset_top = 55.0
+offset_right = 91.0
+offset_bottom = 78.0
+text = "Score: 0"
+
+[node name="GameOverUI" type="Control" parent="." unique_id=218996392]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="RetryButton" type="Button" parent="GameOverUI" unique_id=874744867]
+layout_mode = 0
+offset_left = 450.0
+offset_top = 240.0
+offset_right = 550.0
+offset_bottom = 271.0
+theme_override_font_sizes/font_size = 48
+text = "GAME OVER"
+
+[node name="GameOverLabel" type="Label" parent="GameOverUI" unique_id=2063478034]
+layout_mode = 0
+offset_left = 490.0
+offset_top = 330.0
+offset_right = 650.0
+offset_bottom = 390.0
+theme_override_font_sizes/font_size = 32
+text = "RETRY"
